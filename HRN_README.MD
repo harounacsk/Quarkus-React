@@ -65,6 +65,6 @@ sudo systemctl restart k3s
 
 # Kubernetes:
 
-sudo kubectl apply -f k3s/
+sudo kubectl apply -f k3s/ -R
 sudo kubectl get pod
 sudo kubectl get pvc

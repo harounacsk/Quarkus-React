@@ -2,6 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: quarkus-svc
+  namespace: standard
 spec:
   selector:
     app: quarkus-backend
@@ -14,8 +15,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: quarkus-backend
+  namespace: standard
 spec:
-  replicas: 3
+  replicas: 2
   selector:
     matchLabels:
       app: quarkus-backend
@@ -30,6 +32,13 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8383
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
           env:
             - name: QUARKUS_DATASOURCE_JDBC_URL
               valueFrom:
