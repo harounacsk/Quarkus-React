@@ -39,6 +39,9 @@ spec:
             limits:
               cpu: "500m"
               memory: "512Mi"
+          envFrom:
+            - configMapRef:
+                name: quarkus-cors-config
           env:
             - name: QUARKUS_DATASOURCE_JDBC_URL
               valueFrom:

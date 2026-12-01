@@ -64,7 +64,20 @@ mirrors:
 sudo systemctl restart k3s
 
 # Kubernetes:
+# cert-manager kubectl apply 
+kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.21.3/cert-manager.yaml
+# check cert-manager 
+kubectl get pods --namespace cert-manager
+
 
 sudo kubectl apply -f k3s/ -R
+
+kubectl get certificate,certificaterequest,order,challenge -n standard
+kubectl describe certificate app2-tls -n standard
+nslookup app2.harouna-f-devops.cloud-ip.cc
+
+
+#kubectl rollout status deployment/quarkus-backend -n standard
+
 sudo kubectl get pod
 sudo kubectl get pvc

@@ -4,9 +4,15 @@ metadata:
   name: app-ingress
   namespace: standard
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    traefik.ingress.kubernetes.io/router.entrypoints: "web,websecure"
+    traefik.ingress.kubernetes.io/router.middlewares: "standard-redirect-https@kubernetescrd"
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - app2.harouna-f-devops.cloud-ip.cc
+      secretName: app2-tls
   rules:
     - host: app2.harouna-f-devops.cloud-ip.cc
       http:
