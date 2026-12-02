@@ -44,6 +44,7 @@ sudo nano /etc/docker/daemon.json
 # Restart the Docker daemon to apply the changes
 sudo systemctl daemon-reload
 sudo systemctl restart docker
+
 # Start the local registry
 docker run -d -p 5000:5000 --restart=always --name registry registry:latest
 # Tag the image to point to your local registry
@@ -52,7 +53,8 @@ docker tag react-app:latest localhost:5000/library/react-app:latest
 # Push the image to the registry:
 docker push localhost:5000/library/quarkus-app:latest
 docker push localhost:5000/library/react-app:latest
-#
+
+# use a local container registry mirror (http://localhost:5000) before falling back to the official Docker Hub (https://docker.io) 
 sudo nano /etc/rancher/k3s/registries.yaml
 mirrors:
   docker.io:
