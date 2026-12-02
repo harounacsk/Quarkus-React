@@ -77,8 +77,11 @@ sudo kubectl apply -f k3s/ -R
 kubectl get certificate,certificaterequest,order,challenge -n standard
 kubectl describe certificate app2-tls -n standard
 
+# Run the Manual Job
+kubectl create job --from=cronjob/mysql-backup-cronjob test-mysql-backup -n standard
+# Verify the Dump Contents
+zcat ~/backup/quarkus_jwt/quarkusjwt_2026-12-02_09-07-30.sql.gz | tail -n 20
 
-#kubectl rollout status deployment/quarkus-backend -n standard
 
 sudo kubectl get pod -n standard
 sudo kubectl get pvc -n standard

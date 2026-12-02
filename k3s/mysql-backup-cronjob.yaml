@@ -23,7 +23,7 @@ spec:
             - |
               set -e
               DATE=$(date +%Y-%m-%d_%H-%M-%S)
-              mysqldump -h mysql-0.mysql-svc --ssl-mode=DISABLED -u "$MYSQL_USER" -p"$MYSQL_PASSWORD" --single-transaction "$MYSQL_DATABASE" | gzip > /backup/quarkusjwt_${DATE}.sql.gz
+              mysqldump -h mysql-0.mysql-svc --ssl-mode=DISABLED --no-tablespaces -u "$MYSQL_USER" -p"$MYSQL_PASSWORD" --single-transaction "$MYSQL_DATABASE" | gzip > /backup/quarkusjwt_${DATE}.sql.gz
               find /backup -type f -name "quarkusjwt_*.sql.gz" -mtime +7 -delete
             volumeMounts:
             - name: backup-storage
